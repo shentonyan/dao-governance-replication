@@ -1,6 +1,17 @@
-# Independent re-analysis: DAO-based deliberation and voting for AI governance
+<div align="center">
 
-**English** | [简体中文](README.zh-CN.md)
+# DAO Governance Replication
+
+**Independent, reproducible re-analysis of DAO-based deliberation and voting for AI governance.**
+
+[![CI](https://github.com/shentonyan/dao-governance-replication/actions/workflows/ci.yml/badge.svg)](https://github.com/shentonyan/dao-governance-replication/actions/workflows/ci.yml)
+[![Python 3.10–3.12](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-D49A3A)](LICENSE)
+[![DOI](https://img.shields.io/badge/DOI-10.1038%2Fs41598--026--40180--8-2F6FEB)](https://doi.org/10.1038/s41598-026-40180-8)
+
+[English](README.md) | [简体中文](README.zh-CN.md) | [Original article](https://www.nature.com/articles/s41598-026-40180-8) | [OSF data](https://osf.io/q6snh/)
+
+</div>
 
 Code and notes for re-running the analyses in Sharma et al. (2026), *Democratic
 governance through DAO-based deliberation and voting for inclusive decision making
@@ -15,6 +26,22 @@ description and the released data.
 **Original article:** Sharma et al. (2026), *Scientific Reports* 16, 11792 —
 <https://www.nature.com/articles/s41598-026-40180-8> (DOI: <https://doi.org/10.1038/s41598-026-40180-8>).
 **Released data (OSF):** <https://osf.io/q6snh/>.
+
+<p align="center">
+  <img src="results/figures/agreement_figs5_7.png" alt="Replication versus article values for 88 bars across Figures 5–7, with differences and reading-error bands" width="900" />
+</p>
+
+## At a glance
+
+| Evidence | Outcome |
+|---|---|
+| Numbers transcribed from the article | **152 / 154 match** within the last printed digit |
+| Figures 5–7 | **88 / 88 bars** agree within figure-reading error |
+| Not reproduced | Fig. 8 (0 / 148 cells) and Fig. 9 (embedding-dependent clusters) |
+| Continuous integration | Smoke, theory, and extension tests on Python 3.10–3.12 |
+| Data boundary | OSF files are checksummed and downloaded separately; participant-level files are not vendored |
+
+**Start here:** [Quick start](#quick-start-windows-powershell) · [Verification report](results/verification_report.md) · [Reproducibility notes](docs/REPRODUCIBILITY.md) · [Figure comparison](docs/FIGURE_COMPARISON.md) · [Extensions](docs/EXTENSIONS.md) · [Contributing](CONTRIBUTING.md)
 
 ## Status
 
@@ -63,7 +90,7 @@ Top of each: values measured from the article's figure. Bottom: replication. Lar
 0.006 (Fig. 5), 0.014 (Fig. 6), 0.011 (Fig. 7); the reading error is about 0.015. Bars start at the
 scale minimum (1). The item-to-sub-scale mapping behind Fig. 7 is inferred, not supplied by the authors.
 
-![Agreement of all 88 bars](results/figures/agreement_figs5_7.png)
+[Agreement of all 88 bars](results/figures/agreement_figs5_7.png) (shown above).
 
 With 95 % confidence intervals (the article draws none), per-item panels:
 [Fig. 5](results/figures/fig5_compare_panels.png), [Fig. 6](results/figures/fig6_compare_panels.png), [Fig. 7](results/figures/fig7_compare_panels.png).
@@ -196,6 +223,12 @@ docs/EXTENSIONS.md        docs/EXTENSIONS.zh-CN.md
 - The article's PDF and images are not in this repository; `data/paper_figures/` holds only numbers measured or read from them.
 - The results describe how participants spent a token budget under each rule.
   They do not by themselves show effects on minority influence.
+
+## Citation and contribution
+
+Cite the [original article](https://doi.org/10.1038/s41598-026-40180-8) together with the software metadata in [CITATION.cff](CITATION.cff). Contributions, data-handling rules, and validation steps are documented in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+This showcase update was prepared with assistance from **Qoder** on 2026-11-29. The repository owner, **shentonyan**, is responsible for the analyses, scientific claims, review, and release.
 
 ## License
 

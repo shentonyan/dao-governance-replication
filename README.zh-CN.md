@@ -1,6 +1,17 @@
-# 独立复现：基于 DAO 的审议与投票用于 AI 治理
+<div align="center">
 
-[English](README.md) | **简体中文**
+# DAO 治理复现
+
+**独立、可复现地重新分析基于 DAO 的审议与投票如何用于 AI 治理。**
+
+[![CI](https://github.com/shentonyan/dao-governance-replication/actions/workflows/ci.yml/badge.svg)](https://github.com/shentonyan/dao-governance-replication/actions/workflows/ci.yml)
+[![Python 3.10–3.12](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-D49A3A)](LICENSE)
+[![DOI](https://img.shields.io/badge/DOI-10.1038%2Fs41598--026--40180--8-2F6FEB)](https://doi.org/10.1038/s41598-026-40180-8)
+
+[English](README.md) | [简体中文](README.zh-CN.md) | [原始论文](https://www.nature.com/articles/s41598-026-40180-8) | [OSF 数据](https://osf.io/q6snh/)
+
+</div>
 
 本仓库包含重新运行 Sharma 等（2026）分析所用的代码和说明：*Democratic governance through
 DAO-based deliberation and voting for inclusive decision making in AI models*，
@@ -12,6 +23,22 @@ Scientific Reports 16, 11792，DOI：[10.1038/s41598-026-40180-8](https://doi.or
 **原文：**Sharma 等（2026），*Scientific Reports* 16, 11792 ——
 <https://www.nature.com/articles/s41598-026-40180-8>（DOI：<https://doi.org/10.1038/s41598-026-40180-8>）。
 **作者公开的数据（OSF）：**<https://osf.io/q6snh/>。
+
+<p align="center">
+  <img src="results/figures/agreement_figs5_7.png" alt="图 5–7 共 88 根柱的复现值与论文读数对比，以及差异和读图误差带" width="900" />
+</p>
+
+## 证据速览
+
+| 证据 | 结果 |
+|---|---|
+| 从论文转录的数字 | **152 / 154 个吻合**，误差在最后一位印刷精度内 |
+| 图 5–7 | **88 / 88 根柱**的差异处于读图误差内 |
+| 未复现 | 图 8（0 / 148 个格子）与图 9（聚类依赖嵌入方式） |
+| 持续集成 | Python 3.10–3.12 上的冒烟、理论与扩展测试 |
+| 数据边界 | OSF 文件单独下载并校验 SHA-256；不随仓库提交参与者级原始文件 |
+
+**从这里开始：**[快速开始](#快速开始-windows-powershell) · [核对报告](results/verification_report.md) · [复现说明](docs/REPRODUCIBILITY.zh-CN.md) · [图表对比](docs/FIGURE_COMPARISON.zh-CN.md) · [扩展分析](docs/EXTENSIONS.zh-CN.md) · [参与贡献](CONTRIBUTING.md)
 
 ## 复现状态
 
@@ -56,7 +83,7 @@ Scientific Reports 16, 11792，DOI：[10.1038/s41598-026-40180-8](https://doi.or
 （图 7）；读图误差约 0.015。柱子从量表最小值（1）画起。图 7 背后的题目到子量表映射是推断的，
 不是作者提供的。
 
-![88 根柱的一致性](results/figures/agreement_figs5_7.png)
+[88 根柱的一致性](results/figures/agreement_figs5_7.png)（见上方首图）。
 
 带 95% 置信区间的逐题面板（论文没有画置信区间）：
 [图 5](results/figures/fig5_compare_panels.png)、[图 6](results/figures/fig6_compare_panels.png)、[图 7](results/figures/fig7_compare_panels.png)。
@@ -192,6 +219,12 @@ docs/EXTENSIONS.md        docs/EXTENSIONS.zh-CN.md
 - V-Dem 子量表的题目映射是推断的，不是作者提供的。
 - 结果描述的是参与者在各规则下如何分配 token 预算，本身并不能证明对少数群体影响力的效应。
 - 论文的 PDF 和图像没有放进仓库；`data/paper_figures/` 里只有从中量出或读出的数值。
+
+## 引用与贡献
+
+请同时引用[原始论文](https://doi.org/10.1038/s41598-026-40180-8)与 [CITATION.cff](CITATION.cff) 中的软件元数据。贡献方式、数据处理规则与验证步骤见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+本次展示更新由 **Qoder** 于 2026-11-29 协助完成。仓库所有者 **shentonyan** 对分析、科学表述、审核与发布负责。
 
 ## 许可
 
